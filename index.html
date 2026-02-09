@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PropHub - Rent, Buy & Sale Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-home"></i>
+                <span>PropHub</span>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#listings" class="nav-link">Listings</a>
+                <a href="#favorites" class="nav-link">Favorites</a>
+                <a href="#my-listings" class="nav-link">My Listings</a>
+            </nav>
+            <div class="header-actions">
+                <button class="btn-icon" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+                <button class="btn-icon" id="notificationBtn"><i class="fas fa-bell"></i><span class="badge">3</span></button>
+                <button class="btn-primary" id="loginBtn">Login</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge">🏆 #1 Property Platform in Pakistan</span>
+                <h1>Find Your Dream Property</h1>
+                <p>Over 10,000+ verified properties • Trusted by 50,000+ users</p>
+                
+                <div class="search-box">
+                    <div class="search-field">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <select id="citySelect">
+                            <option value="all">All Cities</option>
+                            <option value="lahore">Lahore</option>
+                            <option value="karachi">Karachi</option>
+                            <option value="islamabad">Islamabad</option>
+                            <option value="rawalpindi">Rawalpindi</option>
+                            <option value="faisalabad">Faisalabad</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <i class="fas fa-building"></i>
+                        <select id="propertyType">
+                            <option value="all">Property Type</option>
+                            <option value="house">House</option>
+                            <option value="apartment">Apartment</option>
+                            <option value="plot">Plot</option>
+                            <option value="commercial">Commercial</option>
+                            <option value="farmhouse">Farmhouse</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <i class="fas fa-tag"></i>
+                        <select id="categorySelect">
+                            <option value="all">All Categories</option>
+                            <option value="rent">Rent</option>
+                            <option value="buy">Buy</option>
+                            <option value="sale">Sale</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <i class="fas fa-dollar-sign"></i>
+                        <select id="priceRange">
+                            <option value="all">Price Range</option>
+                            <option value="0-50000">Under 50K</option>
+                            <option value="50000-100000">50K - 100K</option>
+                            <option value="100000-500000">100K - 500K</option>
+                            <option value="500000-5000000">500K - 5M</option>
+                            <option value="5000000-999999999">Above 5M</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary btn-search" id="searchBtn">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+                
+                <div class="quick-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-home"></i>
+                        <div>
+                            <strong>10,000+</strong>
+                            <span>Properties</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <strong>50,000+</strong>
+                            <span>Happy Users</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>100%</strong>
+                            <span>Verified</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-headset"></i>
+                        <div>
+                            <strong>24/7</strong>
+                            <span>Support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <div class="container">
+            <div class="category-card" data-category="rent">
+                <i class="fas fa-key"></i>
+                <h3>Rent</h3>
+                <p>Find rental properties</p>
+            </div>
+            <div class="category-card" data-category="buy">
+                <i class="fas fa-home"></i>
+                <h3>Buy</h3>
+                <p>Purchase your dream home</p>
+            </div>
+            <div class="category-card" data-category="sale">
+                <i class="fas fa-dollar-sign"></i>
+                <h3>Sale</h3>
+                <p>List your property</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Listings Section -->
+    <section class="listings-section" id="listings">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2>Featured Listings</h2>
+                    <p class="section-subtitle">Discover the best properties in your area</p>
+                </div>
+                <div class="header-actions-group">
+                    <button class="btn-secondary" id="advancedFilterBtn"><i class="fas fa-filter"></i> Advanced Filters</button>
+                    <button class="btn-primary" id="addListingBtn"><i class="fas fa-plus"></i> Add Listing</button>
+                </div>
+            </div>
+            
+            <div class="filters-container">
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="rent"><i class="fas fa-key"></i> Rent</button>
+                    <button class="filter-btn" data-filter="buy"><i class="fas fa-home"></i> Buy</button>
+                    <button class="filter-btn" data-filter="sale"><i class="fas fa-dollar-sign"></i> Sale</button>
+                </div>
+                <div class="sort-options">
+                    <select id="sortBy">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="popular">Most Popular</option>
+                    </select>
+                    <button class="view-toggle" id="viewToggle"><i class="fas fa-th-large"></i></button>
+                </div>
+            </div>
+
+            <div class="advanced-filters" id="advancedFilters">
+                <div class="filter-group">
+                    <label>Bedrooms</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="1"> 1</label>
+                        <label><input type="checkbox" value="2"> 2</label>
+                        <label><input type="checkbox" value="3"> 3</label>
+                        <label><input type="checkbox" value="4"> 4+</label>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label>Amenities</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="parking"> Parking</label>
+                        <label><input type="checkbox" value="gym"> Gym</label>
+                        <label><input type="checkbox" value="pool"> Pool</label>
+                        <label><input type="checkbox" value="security"> Security</label>
+                    </div>
+                </div>
+                <button class="btn-primary" id="applyFilters">Apply Filters</button>
+            </div>
+
+            <div class="listings-grid" id="listingsGrid"></div>
+            
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Welcome Back</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn-primary btn-block">Login</button>
+                <p class="text-center">Don't have an account? <a href="#" id="showSignup">Sign Up</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Create Account</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" required placeholder="Enter your phone">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required placeholder="Create password">
+                </div>
+                <button type="submit" class="btn-primary btn-block">Sign Up</button>
+                <p class="text-center">Already have an account? <a href="#" id="showLogin">Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Listing Modal -->
+    <div class="modal" id="addListingModal">
+        <div class="modal-content modal-large">
+            <span class="close">&times;</span>
+            <h2>Add New Listing</h2>
+            <div class="form-steps">
+                <div class="step active">1. Basic Info</div>
+                <div class="step">2. Details</div>
+                <div class="step">3. Images</div>
+            </div>
+            <form id="addListingForm">
+                <div class="form-step active" data-step="1">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Property Title *</label>
+                            <input type="text" required placeholder="e.g., Luxury 3 Bed Apartment">
+                        </div>
+                        <div class="form-group">
+                            <label>Property Type *</label>
+                            <select required name="propertyType">
+                                <option value="house">House</option>
+                                <option value="apartment">Apartment</option>
+                                <option value="plot">Plot</option>
+                                <option value="commercial">Commercial</option>
+                                <option value="farmhouse">Farmhouse</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Category *</label>
+                            <select required name="category">
+                                <option value="rent">For Rent</option>
+                                <option value="buy">For Buy</option>
+                                <option value="sale">For Sale</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Price (PKR) *</label>
+                            <input type="number" required placeholder="Enter price" name="price">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>City *</label>
+                            <select required name="city">
+                                <option value="lahore">Lahore</option>
+                                <option value="karachi">Karachi</option>
+                                <option value="islamabad">Islamabad</option>
+                                <option value="rawalpindi">Rawalpindi</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Area/Location *</label>
+                            <input type="text" required placeholder="e.g., DHA Phase 5" name="location">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-step" data-step="2">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Bedrooms</label>
+                            <input type="number" placeholder="Number of bedrooms" name="bedrooms">
+                        </div>
+                        <div class="form-group">
+                            <label>Bathrooms</label>
+                            <input type="number" placeholder="Number of bathrooms" name="bathrooms">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Area Size</label>
+                            <input type="text" placeholder="e.g., 10 Marla, 2000 sq ft" name="area">
+                        </div>
+                        <div class="form-group">
+                            <label>Year Built</label>
+                            <input type="number" placeholder="e.g., 2020" name="year">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Amenities</label>
+                        <div class="amenities-grid">
+                            <label><input type="checkbox" value="parking"> Parking</label>
+                            <label><input type="checkbox" value="gym"> Gym</label>
+                            <label><input type="checkbox" value="pool"> Swimming Pool</label>
+                            <label><input type="checkbox" value="security"> 24/7 Security</label>
+                            <label><input type="checkbox" value="garden"> Garden</label>
+                            <label><input type="checkbox" value="elevator"> Elevator</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description *</label>
+                        <textarea rows="5" required placeholder="Describe your property in detail..." name="description"></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-step" data-step="3">
+                    <div class="form-group">
+                        <label>Upload Images (Max 10) *</label>
+                        <div class="upload-area" id="uploadArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Drag & Drop images or click to browse</p>
+                            <input type="file" multiple accept="image/*" id="imageUpload" hidden>
+                        </div>
+                        <div class="image-preview" id="imagePreview"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Number *</label>
+                        <input type="tel" required placeholder="03XX XXXXXXX" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label><input type="checkbox" required> I agree to the terms and conditions</label>
+                    </div>
+                </div>
+                
+                <div class="form-navigation">
+                    <button type="button" class="btn-secondary" id="prevStep">Previous</button>
+                    <button type="button" class="btn-primary" id="nextStep">Next</button>
+                    <button type="submit" class="btn-primary" id="submitListing" style="display:none;">Submit Listing</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Listing Detail Modal -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content modal-large">
+            <span class="close">&times;</span>
+            <div id="detailContent"></div>
+        </div>
+    </div>
+    
+    <!-- Chat Modal -->
+    <div class="modal" id="chatModal">
+        <div class="modal-content modal-chat">
+            <span class="close">&times;</span>
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="chat-user">
+                        <img src="https://ui-avatars.com/api/?name=Seller" alt="Seller">
+                        <div>
+                            <h4>Property Owner</h4>
+                            <span class="online-status">Online</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message received">
+                        <p>Hello! How can I help you?</p>
+                        <span>10:30 AM</span>
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="messageInput" placeholder="Type a message...">
+                    <button class="btn-primary" id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- User Dashboard Modal -->
+    <div class="modal" id="dashboardModal">
+        <div class="modal-content modal-large">
+            <span class="close">&times;</span>
+            <div class="dashboard">
+                <div class="dashboard-sidebar">
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=User" alt="User" class="profile-img">
+                        <h3 id="userName">User Name</h3>
+                        <p id="userEmail">user@email.com</p>
+                    </div>
+                    <nav class="dashboard-nav">
+                        <a href="#" class="active" data-tab="overview"><i class="fas fa-chart-line"></i> Overview</a>
+                        <a href="#" data-tab="my-listings"><i class="fas fa-list"></i> My Listings</a>
+                        <a href="#" data-tab="favorites"><i class="fas fa-heart"></i> Favorites</a>
+                        <a href="#" data-tab="messages"><i class="fas fa-envelope"></i> Messages</a>
+                        <a href="#" data-tab="settings"><i class="fas fa-cog"></i> Settings</a>
+                    </nav>
+                </div>
+                <div class="dashboard-content" id="dashboardContent"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Review Modal -->
+    <div class="modal" id="reviewModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Write a Review</h2>
+            <form id="reviewForm">
+                <div class="form-group">
+                    <label>Rating</label>
+                    <div class="star-rating">
+                        <i class="fas fa-star" data-rating="1"></i>
+                        <i class="fas fa-star" data-rating="2"></i>
+                        <i class="fas fa-star" data-rating="3"></i>
+                        <i class="fas fa-star" data-rating="4"></i>
+                        <i class="fas fa-star" data-rating="5"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Your Review</label>
+                    <textarea rows="4" required placeholder="Share your experience..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary btn-block">Submit Review</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notifications Panel -->
+    <div class="notifications-panel" id="notificationsPanel">
+        <h3>Notifications</h3>
+        <div class="notification-item">
+            <i class="fas fa-heart"></i>
+            <div>
+                <p>Someone liked your listing</p>
+                <span>2 hours ago</span>
+            </div>
+        </div>
+        <div class="notification-item">
+            <i class="fas fa-comment"></i>
+            <div>
+                <p>New message from buyer</p>
+                <span>5 hours ago</span>
+            </div>
+        </div>
+        <div class="notification-item">
+            <i class="fas fa-check"></i>
+            <div>
+                <p>Your listing was approved</p>
+                <span>1 day ago</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>PropHub</h3>
+                    <p>Your trusted platform for property rental, buying and selling.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#about">About Us</a>
+                    <a href="#contact">Contact</a>
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms & Conditions</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-phone"></i> +92 300 1234567</p>
+                    <p><i class="fas fa-envelope"></i> info@prophub.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Lahore, Pakistan</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 PropHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
